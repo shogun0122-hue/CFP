@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สมุดบันทึกโรงบดกระจก | TLH AUTO GLASS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<style>
+:root{--bg:#f1f7f6;--card:#fff;--ink:#12302e;--mute:#58716e;--line:#c3d9d5;--glass:#dff1ee;--ac:#0e7c72;--acink:#fff;--warn:#b4531a;--warnbg:#fbeee5;--ok:#2f7d3b;--okbg:#e5f3e7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a19;--card:#162726;--ink:#e2f0ee;--mute:#92aeaa;--line:#2b4543;--glass:#1d3836;--ac:#3cc2b3;--acink:#062421;--warn:#f0a070;--warnbg:#3a2418;--ok:#7fd08a;--okbg:#1c3320;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a19;--card:#162726;--ink:#e2f0ee;--mute:#92aeaa;--line:#2b4543;--glass:#1d3836;--ac:#3cc2b3;--acink:#062421;--warn:#f0a070;--warnbg:#3a2418;--ok:#7fd08a;--okbg:#1c3320;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",sans-serif}
+h1,h2,h3,.k{font-family:Kanit,Sarabun,sans-serif;font-weight:500;margin:0}
+header{background:var(--ac);color:var(--acink);padding:14px 16px}
+header h1{font-size:20px}header p{margin:0;opacity:.85;font-size:14px}
+nav{display:flex;gap:6px;padding:10px 16px 0;max-width:980px;margin:auto}
+nav button{flex:1;padding:10px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--glass);color:var(--ink);font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--card);font-weight:600}
+main{max-width:980px;margin:auto;padding:0 16px 48px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:0 0 12px 12px;padding:16px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.flow li{padding:4px 10px;border-radius:99px;background:var(--glass);font-size:14px;color:var(--mute)}
+.flow li.on{background:var(--ac);color:var(--acink)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:14px;color:var(--mute)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-height:40px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+button{font:inherit;cursor:pointer}
+.btn{padding:9px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--acink);font-weight:600}
+.btn.alt{background:transparent;color:var(--ac)}
+.btn.sm{padding:4px 10px;font-size:14px}
+.batch{border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:10px;margin:16px 0;background:var(--card)}
+.bh{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px;background:var(--glass);border-radius:4px 10px 0 0}
+.bh>div{flex:1 1 150px}
+.step{padding:12px;border-top:1px dashed var(--line)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.sh b{font-family:Kanit,sans-serif;font-weight:500}
+.dur{font-family:Kanit,sans-serif;padding:2px 10px;border-radius:99px;background:var(--glass)}
+.dur.warn{background:var(--warnbg);color:var(--warn)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.bal{padding:10px 12px;border-top:1px solid var(--line);font-size:15px}
+.bal.warn{background:var(--warnbg);color:var(--warn)}.bal.ok{background:var(--okbg);color:var(--ok)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{background:var(--glass);font-weight:600}
+td.n,th.n{text-align:right}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.msg{padding:10px 12px;border-radius:8px;margin-top:12px;background:var(--warnbg);color:var(--warn)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.hide{display:none}
+:root{--bg:#f3faf4;--card:#fff;--ink:#17361f;--mute:#5b7762;--line:#cfe5d4;--glass:#e4f4e7;--ac:#1e8a4a;--acink:#fff;--ok:#1e7a3f;--okbg:#e2f4e6}
+header{background:linear-gradient(120deg,#146f38,#218f4f)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a12;--card:#14261b;--ink:#e3f2e7;--mute:#93b39c;--line:#27432f;--glass:#1b3324;--ac:#4cc77c;--acink:#06210f;--ok:#86d99c;--okbg:#17321f}:root:not([data-theme="light"]) header{background:var(--ac)}}
+:root[data-theme="dark"]{--bg:#0d1a12;--card:#14261b;--ink:#e3f2e7;--mute:#93b39c;--line:#27432f;--glass:#1b3324;--ac:#4cc77c;--acink:#06210f;--ok:#86d99c;--okbg:#17321f}
+:root[data-theme="dark"] header{background:var(--ac)}
+html{scroll-behavior:smooth}
+.btn,nav button,input,select{transition:background .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.97)}
+.batch.col .step{display:none}
+.batch.col .bt{display:none}
+.batch.col .bh{border-radius:4px 10px 10px 4px}
+.batch.new{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.batch.new{animation:none}}
+:root{--bg:#fff;--leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 15c0 2 .7 3.8 1.7 5C7 14 11 10 16 8c-4 3-7 7-8.5 12.3C9 20.7 10 21 11 21c7 0 9-9 9-18z' fill='%231e8a4a'/%3E%3C/svg%3E")}
+header,nav,main{position:relative;z-index:1}
+.panel{background:color-mix(in srgb,var(--card) 84%,transparent)}
+body::before{content:"";position:fixed;right:-50px;bottom:-40px;width:280px;height:280px;opacity:.07;background:var(--leaf) center/contain no-repeat;transform:rotate(-20deg);pointer-events:none}
+#leaves{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#leaves i{position:absolute;top:-40px;width:var(--s);height:var(--s);opacity:.3;background:var(--leaf) center/contain no-repeat;animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(70px,115vh) rotate(380deg)}}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;border-radius:99px;padding:12px 20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){#leaves i{animation:none}}
+:root{--blue:#2563eb;--amber:#b45309;--slate:#475569;--violet:#7c3aed;--red:#dc2626;--indigo:#4338ca;--teal:#0e7490}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#7aa7ff;--amber:#fbbf5a;--slate:#a9b8cc;--violet:#b9a0ff;--red:#ff8a80;--indigo:#a5a8ff;--teal:#5ad1e6}:root:not([data-theme="light"]) header{background:var(--card);color:var(--ink)}}
+:root[data-theme="dark"]{--blue:#7aa7ff;--amber:#fbbf5a;--slate:#a9b8cc;--violet:#b9a0ff;--red:#ff8a80;--indigo:#a5a8ff;--teal:#5ad1e6}
+:root[data-theme="dark"] header{background:var(--card);color:var(--ink)}
+.btn{--c:var(--ac);border-color:var(--c);background:var(--c)}
+.btn.alt{background:transparent;color:var(--c)}
+[data-tog]{--c:var(--blue)}[data-now="e"]{--c:var(--amber)}[data-rst]{--c:var(--slate)}[data-rstb]{--c:var(--violet)}[data-del]{--c:var(--red)}#sign{--c:var(--indigo)}#csv{--c:var(--teal)}button[onclick]{--c:var(--slate)}
+header{background:linear-gradient(180deg,#fff,#e4f4e7);color:var(--ink);border-bottom:1px solid var(--line)}
+header p{color:var(--mute);opacity:1}
+nav button{background:color-mix(in srgb,var(--ac) 10%,var(--card))}
+nav button[aria-selected=true]{background:var(--card);border-top:3px solid var(--ac)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.cd{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--glass)}
+.cd b{display:block;font:500 24px Kanit,sans-serif}.cd span{font-size:14px;color:var(--mute)}
+.badge{padding:2px 8px;border-radius:99px;font-size:13px;color:#fff;white-space:nowrap}
+.s1{background:#b4531a}.s2{background:#2563eb}.s3{background:#1e8a4a}
+td input{min-width:110px}textarea{min-height:80px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:100;padding:16px}
+.dlg{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}.dlg p{margin:0 0 6px;font-size:17px}
+[data-rsta]{--c:#be185d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-rsta]{--c:#f9a8d4}}
+:root[data-theme="dark"] [data-rsta]{--c:#f9a8d4}
+:root{--ink:#0f2e1c;--mute:#53705f;--line:#cfe5ec;--glass:#F0F9FF;--ac:#15803D;--acink:#fff;--sky:#0EA5E9;--ok:#15803d;--okbg:#e3f6ea;--amber:#c2410c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1814;--card:#11261f;--ink:#e6f4ee;--mute:#8fb2a5;--line:#244a54;--glass:#12303a;--ac:#4ade80;--acink:#04210f;--sky:#38bdf8;--ok:#86efac;--okbg:#14341f}}
+:root[data-theme="dark"]{--bg:#0a1814;--card:#11261f;--ink:#e6f4ee;--mute:#8fb2a5;--line:#244a54;--glass:#12303a;--ac:#4ade80;--acink:#04210f;--sky:#38bdf8;--ok:#86efac;--okbg:#14341f}
+header{background:linear-gradient(180deg,#fff,#F0F9FF);border-bottom:2px solid var(--sky)}
+nav button[aria-selected=true]{border-top-color:var(--sky)}
+.batch{border-left-color:var(--sky)}
+.cd{border-left:5px solid var(--sky)}
+.s2{background:#0284c7}
+header{background:linear-gradient(120deg,#15803D,#0284c7);color:#fff;border-bottom:0}
+header p{color:#fff;opacity:.92}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header p{color:var(--mute)}}
+:root[data-theme="dark"] header p{color:var(--mute)}
+nav button{background:var(--card)}
+.bh{background:var(--card);border-bottom:1px solid var(--line)}
+th{background:var(--card);border-bottom:2px solid var(--sky)}
+.cd{background:var(--card)}
+nav button{font-weight:600}
+#t1{background:#fff;color:#111}
+#t2{background:#0b8fcf;color:#fff;border-color:#0b8fcf}
+#t3{background:#ea580c;color:#fff;border-color:#ea580c}
+nav button[aria-selected=false]{opacity:.72}
+nav button[aria-selected=true]{opacity:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+#t2[aria-selected=true]{border-top-color:#0b8fcf}#t3[aria-selected=true]{border-top-color:#ea580c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #t1{background:var(--card);color:var(--ink)}}
+:root[data-theme="dark"] #t1{background:var(--card);color:var(--ink)}
+.ph{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.ph:empty{display:none}
+.ph figure{position:relative;margin:0}.ph img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:zoom-in}
+.ph .x{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:16px;line-height:1;padding:0}
+[data-cam]{--c:#0e7490;color:#fff}[data-att]{--c:#a21caf}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-att]{--c:#f0abfc}}
+:root[data-theme="dark"] [data-att]{--c:#f0abfc}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#who{--c:#fff;color:#14532d;font-weight:600}
+#t4{background:#15803d;color:#fff;border-color:#15803d}#t4[aria-selected=true]{border-top-color:#15803d}
+.mute{color:var(--mute);font-size:14px;margin:4px 0 12px}
+#savedoc{--c:#1976d2;color:#fff}
+.bar.end{margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.lsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:8px}
+.ls{border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:12px;padding:12px;background:var(--card)}
+.ls h3{margin:0 0 6px;font-size:18px}
+.lm{display:grid;gap:1px;margin:8px 0;font-size:15px}.lm span{color:var(--mute);font-size:13px}
+.sb{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--glass);margin:10px 0}.sb i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.btn{transition:filter .15s,transform .1s,box-shadow .15s}.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.btn.sm{min-height:38px}
+#addB,#sign,#savedoc{min-height:48px;padding:12px 22px;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.bar.grp{gap:10px 12px}.g{display:flex;flex-wrap:wrap;gap:8px;padding-right:12px;border-right:1px solid var(--line)}.g:last-child{border:0;padding-right:0}
+.more{position:relative}.more summary{--c:var(--slate);list-style:none;cursor:pointer;display:inline-flex;align-items:center}.more summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:calc(100% + 4px);z-index:30;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px;min-width:210px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.hero{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--line);border-left:6px solid var(--ac);border-radius:14px;background:var(--card);margin-bottom:14px}
+.hero b{display:block;font:500 20px Kanit,sans-serif}.hero span{font-size:13px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.btn.big{min-height:46px;padding:10px 18px;font-size:16px}
+[data-goto]{--c:var(--blue)}[data-tab]{--c:#c2410c}
+@media(max-width:640px){.btn{min-height:44px}.btn.sm{min-height:44px;padding:8px 14px;font-size:16px}.g{border-right:0;padding-right:0}.acts .btn{flex:1 1 100%}}
+.yl{margin-top:8px;padding:6px 10px;border-radius:8px;font-size:14px;background:var(--glass)}.yl.warn{background:var(--warnbg);color:var(--warn)}.yl.ok{background:var(--okbg);color:var(--ok)}
+#mdoc{--c:#1976d2;color:#fff}
+@media print{#leaves,.fab,body::before{display:none}.batch.col .step{display:block}header,nav,.bar,.btn,.flow{display:none}.panel{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="leaves" aria-hidden="true"><i style="left:5%;--s:24px;--t:28s;--d:-6s"></i><i style="left:20%;--s:18px;--t:34s;--d:-20s"></i><i style="left:38%;--s:28px;--t:30s;--d:-12s"></i><i style="left:57%;--s:20px;--t:36s;--d:-27s"></i><i style="left:74%;--s:26px;--t:27s;--d:-2s"></i><i style="left:90%;--s:18px;--t:32s;--d:-16s"></i></div>
+<header><div><h1>🌿 สมุดบันทึกโรงบดกระจก</h1><p>TLH AUTO GLASS แต้ล้งฮั้ว 95 กรุ๊ป จำกัด · เก็บข้อมูลเพื่อคำนวณค่า CFP</p></div></header>
+<nav role="tablist">
+<button role="tab" id="t1" aria-selected="true">บันทึกรายวัน</button>
+<button role="tab" id="t2" aria-selected="false">ประวัติและสรุปรายเดือน</button>
+<button role="tab" id="t3" aria-selected="false">คำนวณ CFP</button>
+</nav>
+<main><div class="panel" id="app"></div></main>
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileIn" accept="image/*" multiple hidden>
+<script>
+const STEPS=["เตรียมกระจก","นำกระจกแช่น้ำ (10–12 ชม.)","ลอกฟิล์มออก","นำแป้นกระจกออก / ตัดขอบเซรามิก","เข้าเครื่องบดหยาบ","เข้าเครื่องปั่นแยกกระจก / PVB","เข้าเครื่องร่อนแยกขนาด","บรรจุถุงละ 1,000 กก. รอนำส่ง"];
+const HINT=["จำนวนพาเลท","","น้ำหนักฟิล์มที่ลอกได้","น้ำหนักก่อน/หลังตัดขอบ","น้ำหนักเข้าเครื่อง","น้ำหนักกระจกสะอาด / ติด PVB","น้ำหนักแยกตามตะแกรง","จำนวนถุง · น้ำหนักรวม"];
+const KEY="tlh-glass-log-v1";
+let S={days:{},months:{},tol:3};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+Object.values(S.days).forEach(d=>d.batches.forEach(b=>{if(b.waste!==undefined){if(b.pvb==null)b.pvb=b.waste;delete b.waste}}));
+let _t;const flush=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};const save=()=>{clearTimeout(_t);_t=setTimeout(flush,250)};addEventListener("pagehide",flush);addEventListener("visibilitychange",()=>{if(document.hidden)flush()});
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+let cur=ymd(new Date()),tab=1,ym=cur.slice(0,7);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+const day=()=>S.days[cur]||(S.days[cur]={type:"",rec:"",rev:"",signed:false,batches:[]});
+const newStep=()=>({sd:"",st:"",ed:"",et:"",wi:"",wo:"",op:"",nt:""});
+const dur=s=>{if(!s.sd||!s.st||!s.ed||!s.et)return null;const m=(new Date(s.ed+"T"+s.et)-new Date(s.sd+"T"+s.st))/6e4;return m>=0?m:null};
+const fmt=m=>m==null?"–":Math.floor(m/60)+":"+pad(Math.round(m%60));
+const kg=n=>n.toLocaleString("th-TH",{maximumFractionDigits:1});
+const nowParts=()=>{const d=new Date();return[ymd(d),pad(d.getHours())+":"+pad(d.getMinutes())]};
+
+function balance(b){
+ const pre=num(b.pre),film=num(b.st[2].wo),waste=num(b.pvb)+num(b.cer),fin=num(b.st[7].wo);
+ if(!pre||!fin)return null;
+ const diff=pre-film-waste-fin,pct=diff/pre*100;
+ return{diff,pct,bad:Math.abs(pct)>S.tol};
+}
+function render(){
+ $t1.setAttribute("aria-selected",tab==1);$t2.setAttribute("aria-selected",tab==2);$t3.setAttribute("aria-selected",tab==3);
+ $app.innerHTML=tab==1?viewDay():tab==2?viewMonth():viewCfp();if(tab==3)cfpCalc();if(tab==1)day().batches.forEach((b,i)=>b.st.forEach((s,j)=>{if(s.ph&&s.ph.length)renderPh(i,j)}));
+ if(tab==1)calc();
+}
+function viewDay(){
+ const d=day(),L=d.signed?"disabled":"";
+ const b=d.batches;
+ return `${d.signed?'<div class="msg" style="background:var(--okbg);color:var(--ok)">🔒 ปิดวันแล้ว ข้อมูลถูกล็อก กด “ปลดล็อกเพื่อแก้ไข” ด้านล่างหากต้องการแก้</div>':""}
+ <div class="hero"><div><span>วันที่เลือก</span><b>${new Date(cur+"T00:00").toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</b><div class="mute" style="margin:2px 0 0">บันทึกแล้ว ${b.length} ล็อต · ${d.signed?"ปิดวันแล้ว":"ยังไม่ปิดวัน"}</div></div>
+ <div class="acts"><button class="btn big" data-add ${L}>＋ เปิดล็อตใหม่</button><button class="btn big alt" data-goto="lots">📊 ดูสรุปวันนี้</button><button class="btn big alt" data-tab="3">🌿 คำนวณ CFP</button></div></div>
+ <ul class="flow" id="flow"></ul>
+ <div class="row">
+  <label>วันที่<input type="date" id="date" value="${cur}"></label>
+  <label>ชนิดกระจก<select data-d="type" ${L}><option value="">เลือก</option><option ${d.type=="LAMINATE"?"selected":""}>LAMINATE</option><option ${d.type=="TEMPERED"?"selected":""}>TEMPERED</option></select></label>
+  <label>ผู้บันทึก<input data-d="rec" value="${esc(d.rec)}" ${L}></label>
+  <label>จำนวนล็อต (Batch) วันนี้<input value="${b.length}" disabled></label>
+ </div>
+ ${b.map((x,i)=>viewBatch(x,i,L)).join("")}
+ <div class="bar"><button class="btn" id="addB" ${L}>＋ เปิดล็อต (Batch) ใหม่</button></div>
+ <h2>สรุปข้อมูลแต่ละล็อต</h2><div class="lsg" id="lots"></div>
+ <h2>สรุปประจำวัน</h2><div class="tw" id="sum"></div>
+ <div class="sign">
+  <label>ผู้บันทึก (ลงนาม)<input data-d="rec" value="${esc(d.rec)}" ${L}></label>
+  <label>ผู้ตรวจสอบ (ลงนาม)<input data-d="rev" value="${esc(d.rev)}" ${L}></label>
+ </div>
+ <div id="msg"></div>${d.signed?"":'<button class="btn fab" data-add>+ เปิดล็อตใหม่</button>'}
+ <div class="bar">
+  <button class="btn" id="sign">${d.signed?"🔓 ปลดล็อกเพื่อแก้ไข":"✍ ลงนามรับรองและปิดวัน"}</button>
+  <button class="btn alt" onclick="print()">พิมพ์แบบฟอร์ม</button>
+ </div>
+ <div class="bar end">
+  <button class="btn" id="savedoc">📄 บันทึกเป็นเอกสาร (Word)</button>
+ </div>`;
+}
+function viewBatch(x,i,L){
+ return `<section class="batch${x.col?" col":""}"><div class="bh">
+  <div><label>ล็อตที่ ${i+1} · รหัส / จำนวนพาเลท<input data-b="${i}" data-k="code" value="${esc(x.code)}" ${L}></label></div>
+  <div><label>น้ำหนักกระจกรวมก่อนแช่ (kg)<input type="number" inputmode="decimal" min="0" data-b="${i}" data-k="pre" value="${esc(x.pre)}" ${L}></label></div>
+  <div><label>น้ำหนัก PVB (kg)<input type="number" inputmode="decimal" min="0" data-b="${i}" data-k="pvb" value="${esc(x.pvb)}" ${L}></label></div>
+  <div><label>น้ำหนักขอบเซรามิก (kg)<input type="number" inputmode="decimal" min="0" data-b="${i}" data-k="cer" value="${esc(x.cer)}" ${L}></label></div>
+  <button class="btn alt sm" data-tog="${i}">${x.col?"ขยายล็อตนี้":"ย่อล็อตนี้"}</button><details class="more"><summary class="btn alt sm">⋯ เพิ่มเติม</summary><div class="menu"><button class="btn alt sm" data-rstb="${i}" ${L}>↺ รีเซ็ทเวลาทั้งล็อต</button><button class="btn alt sm" data-rsta="${i}" ${L}>↺ รีเซ็ทข้อมูลล็อต</button><button class="btn alt sm" data-del="${i}" ${L}>🗑 ลบล็อตนี้</button></div></details></div>
+ ${STEPS.map((n,j)=>{const s=x.st[j];return `<div class="step"><div class="sh"><b>${j+1}. ${n}</b><span><span class="dur" id="d${i}_${j}"></span></span></div>
+  <div class="f">
+   <label>วันที่เริ่ม<input type="date" data-b="${i}" data-s="${j}" data-k="sd" value="${s.sd}" ${L}></label>
+   <label>เวลาเริ่ม<input type="time" data-b="${i}" data-s="${j}" data-k="st" value="${s.st}" ${L}></label>
+   <label>วันที่จบ<input type="date" data-b="${i}" data-s="${j}" data-k="ed" value="${s.ed}" ${L}></label>
+   <label>เวลาจบ<input type="time" data-b="${i}" data-s="${j}" data-k="et" value="${s.et}" ${L}></label>
+   <label>น้ำหนักเข้า (kg)<input type="number" inputmode="decimal" min="0" data-b="${i}" data-s="${j}" data-k="wi" value="${s.wi}" ${L}></label>
+   <label>น้ำหนักออก (kg)${HINT[j]?" · "+HINT[j]:""}<input type="number" inputmode="decimal" min="0" data-b="${i}" data-s="${j}" data-k="wo" value="${s.wo}" ${L}></label>
+   <label>ผู้ปฏิบัติ<input data-b="${i}" data-s="${j}" data-k="op" value="${esc(s.op)}" ${L}></label>
+   <label>หมายเหตุ<input data-b="${i}" data-s="${j}" data-k="nt" value="${esc(s.nt)}" ${L}></label>
+  </div>
+  <div class="bar grp"><div class="g"><button class="btn sm" data-now="s" data-b="${i}" data-s="${j}" ${L}>▶ เริ่มตอนนี้</button><button class="btn sm" data-now="e" data-b="${i}" data-s="${j}" ${L}>■ จบตอนนี้</button></div><div class="g"><button class="btn sm" data-cam data-b="${i}" data-s="${j}" ${L}>${CAM} ถ่ายรูป</button><button class="btn alt sm" data-att data-b="${i}" data-s="${j}" ${L}>แนบไฟล์รูป</button></div><div class="g"><button class="btn alt sm" data-rst data-b="${i}" data-s="${j}" ${L}>↺ รีเซ็ทเวลา</button></div></div><div class="ph" id="ph${i}_${j}"></div></div>`}).join("")}
+ <div class="bal" id="bal${i}"></div><div class="bar bt" style="padding:0 12px 12px"><button class="btn alt sm" data-tog="${i}">ย่อล็อตนี้</button></div></section>`;
+}
+function calc(){
+ const d=day();let any=false;
+ d.batches.forEach((x,i)=>{
+  x.st.forEach((s,j)=>{
+   const el=$("d"+i+"_"+j),m=dur(s);let w=false,t="ใช้เวลา "+fmt(m);
+   if(j==1&&m!=null){if(m<600){w=true;t+=" · ยังไม่ครบ 10 ชม."}else if(m>720){w=true;t+=" · เกิน 12 ชม."}}
+   if(s.sd&&s.ed&&m==null){w=true;t="เวลาจบก่อนเวลาเริ่ม"}
+   el.textContent=t;el.className="dur"+(w?" warn":"");
+  });
+  const bl=$("bal"+i),r=balance(x);
+  if(!r){bl.className="bal";bl.textContent="สมดุลน้ำหนัก: กรอกน้ำหนักก่อนแช่และน้ำหนักบรรจุถุงเพื่อตรวจ"}
+  else{bl.className="bal "+(r.bad?"warn":"ok");
+   bl.innerHTML=`สมดุลน้ำหนัก: ก่อนแช่ − ฟิล์ม − PVB − ขอบเซรามิก − บรรจุถุง = ${kg(r.diff)} kg (${r.pct.toFixed(1)}%) · เกณฑ์ ±${S.tol}% · <b>${r.bad?"ไม่ตรง":"ตรง"}</b>`+
+   (r.bad?` <label style="display:inline"><input type="checkbox" style="width:auto;min-height:0" data-b="${i}" data-k="chk" ${x.chk?"checked":""} ${d.signed?"disabled":""}> ตรวจซ้ำ / แก้ไขแล้ว</label>`:"");}
+  if(x.st.some(s=>dur(s)!=null))any=true;
+ });
+ let rows="";
+ STEPS.forEach((n,j)=>{let c=0,t=0;d.batches.forEach(x=>{const m=dur(x.st[j]);if(m!=null){c++;t+=m}});
+  rows+=`<tr><td>${j+1}. ${n}</td><td class="n">${c}</td><td class="n">${fmt(c?t:null)}</td><td class="n">${fmt(c?t/c:null)}</td></tr>`});
+ $("lots").innerHTML=lotCards(d);$("sum").innerHTML=`<table><tr><th>ขั้นตอน</th><th class="n">จำนวนล็อตที่ทำ</th><th class="n">เวลารวม (ชม:นาที)</th><th class="n">เวลาเฉลี่ยต่อล็อต</th></tr>${rows}</table>`;
+ const bal=d.batches.length&&d.batches.every(x=>balance(x));
+ const flags=d.batches.filter(x=>balance(x)?.bad&&!x.chk).length;
+ const st=[true,d.batches.length>0,any,d.batches.length>0&&bal&&!flags,d.signed,false];
+ $("flow").innerHTML=["เปิดล็อต","บันทึกเวลาและน้ำหนัก","สรุปประจำวัน","สมดุลน้ำหนักตรง","ลงนามรับรอง"].map((t,i)=>`<li class="${st[i+1]?"on":""}">${t}</li>`).join("");
+}
+function viewMonth(){
+ const days=Object.keys(S.days).filter(k=>k.startsWith(ym)&&S.days[k].batches.length).sort();
+ const m=S.months[ym]||(S.months[ym]={});
+ let tot=0;
+ const rows=days.map(k=>{const d=S.days[k],f=d.batches.reduce((a,x)=>a+num(x.st[7].wo),0);tot+=f;
+  return `<tr><td><button class="btn alt sm" data-go="${k}">${k}</button></td><td>${d.type||"–"}</td><td class="n">${d.batches.length}</td><td class="n">${kg(f)}</td><td>${d.signed?"ลงนามแล้ว":"ยังไม่ปิดวัน"}</td></tr>`}).join("");
+ const ev=[["bw","บิลน้ำ"],["be","บิลไฟ"],["inv","ใบซื้อขาย"],["mi","ไมล์รถ"]];
+ return `<div class="row"><label>เดือน<input type="month" id="ym" value="${ym}"></label>
+  <label>เกณฑ์สมดุลน้ำหนัก (± %)<input type="number" step="0.5" min="0" id="tol" value="${S.tol}"></label>
+  <label>เกณฑ์ผลผลิตผิดปกติ (± จุด %)<input type="number" step="0.5" min="0" id="ytol" value="${S.ytol}"></label></div>
+ <h2 style="margin-top:16px">ข้อมูลรายวันของเดือนนี้</h2>
+ <div class="tw"><table><tr><th>วันที่</th><th>ชนิดกระจก</th><th class="n">จำนวนล็อต</th><th class="n">น้ำหนักบรรจุถุง (kg)</th><th>สถานะ</th></tr>${rows||'<tr><td colspan="5">ยังไม่มีข้อมูลเดือนนี้ เริ่มที่แท็บบันทึกรายวัน</td></tr>'}
+ <tr><th colspan="3">รวม</th><th class="n">${kg(tot)}</th><th></th></tr></table></div>
+ ${monthLots(days)}
+ ${monthCharts(days)}
+ <h2 style="margin-top:16px">สิ้นเดือน: เทียบหลักฐาน</h2>
+ <div class="row">${ev.map(([k,n])=>`<label><span><input type="checkbox" style="width:auto;min-height:0" data-m="${k}" ${m[k]?"checked":""}> ${n}ครบแล้ว</span></label>`).join("")}
+  <label>หน่วยไฟรวม (kWh)<input type="number" data-mv="kwh" value="${esc(m.kwh)}"></label>
+  <label>หน่วยน้ำรวม (ลบ.ม.)<input type="number" data-mv="wat" value="${esc(m.wat)}"></label>
+  <label>ระยะทางรถขนส่ง (กม.)<input type="number" data-mv="km" value="${esc(m.km)}"></label></div>
+ <div class="bar"><button class="btn" id="mdoc">📄 รายงานสิ้นเดือน (Word)</button><label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="mph" style="width:auto;min-height:0"> รวมรูปหลักฐานในรายงาน</label><button class="btn" id="csv">ส่งออก CSV เพื่อคำนวณ CFP</button></div><div id="mmsg"></div>`;
+}
+const CFP=[["elec","ไฟฟ้า","kWh",2],["water","น้ำใช้","ลบ.ม.",3],["fuel","น้ำมันเชื้อเพลิง (รถโฟล์คลิฟท์ ฯลฯ)","ลิตร",1],["trans","การขนส่ง (ระยะทางรถ)","กม.",3],["pvb","PVB ที่แยกออก","kg",3],["cer","ขอบเซรามิกที่ตัดออก","kg",3],["film","ฟิล์มที่ลอกออก","kg",3]];
+function cfpAuto(){const m=S.months[ym]||{},a={elec:m.kwh,water:m.wat,trans:m.km,pvb:0,cer:0,film:0,out:0};
+ Object.keys(S.days).filter(k=>k.startsWith(ym)).forEach(k=>S.days[k].batches.forEach(b=>{a.pvb+=num(b.pvb);a.cer+=num(b.cer);a.film+=num(b.st[2].wo);a.out+=num(b.st[7].wo)}));return a}
+// TODO: ใส่สูตรคำนวณ CFP จริงที่นี่ (ตอนนี้เป็นสูตรชั่วคราว: ปริมาณ × ค่า EF)
+function cfpFormula(qty,ef){return qty*ef}
+function cfpQty(c,a,k){return c.q[k]!==undefined&&c.q[k]!==""?num(c.q[k]):num(a[k])}
+function viewCfp(){S.cfp=S.cfp||{};const c=S.cfp[ym]||(S.cfp[ym]={q:{},e:{},note:""}),a=cfpAuto();
+ return `<div class="row"><label>เดือนที่ประเมิน<input type="month" id="ym" value="${ym}"></label></div>
+ <div class="msg" style="background:var(--glass);color:var(--ink)"><b>ร่างโครงสร้าง</b> · สูตรคำนวณยังเป็นสูตรชั่วคราว (ปริมาณ × ค่า EF) รอใส่สูตรจริง ปริมาณดึงจากข้อมูลรายวันและรายเดือนอัตโนมัติ ตัวเลขสีจางในช่องคือค่าที่ดึงมา พิมพ์ทับเพื่อแก้เองได้</div>
+ <div class="cards"><div class="cd"><span>ผลผลิตบรรจุถุงเดือนนี้ (ตัน)</span><b id="cout">–</b></div><div class="cd"><span>รวมก๊าซเรือนกระจก (kgCO₂e)</span><b id="ctot">–</b></div><div class="cd"><span>ต่อหน่วยผลิตภัณฑ์ (kgCO₂e / ตัน)</span><b id="cpu">–</b></div></div>
+ <h2>กิจกรรมและค่าการปล่อย</h2>
+ <div class="tw"><table><tr><th>กิจกรรม</th><th>ขอบเขต</th><th>ปริมาณ</th><th>หน่วย</th><th>ค่า EF (kgCO₂e/หน่วย)</th><th class="n">kgCO₂e</th></tr>
+ ${CFP.map(([k,n,u,sc])=>`<tr><td>${n}</td><td><span class="badge s${sc}">Scope ${sc}</span></td><td><input type="number" inputmode="decimal" data-cq="${k}" value="${esc(c.q[k])}" placeholder="${a[k]?kg(num(a[k])):""}"></td><td>${u}</td><td><input type="number" step="any" data-ce="${k}" value="${esc(c.e[k])}" placeholder="รอค่า EF"></td><td class="n" id="cr_${k}">–</td></tr>`).join("")}</table></div>
+ <h2 style="margin-top:16px">บันทึกวิธีคำนวณ / แหล่งอ้างอิง EF</h2>
+ <textarea data-cn="1" placeholder="เช่น แหล่งที่มาของค่า EF, ขอบเขตการประเมิน, สมมติฐาน">${esc(c.note)}</textarea>`}
+function cfpCalc(){const c=S.cfp[ym],a=cfpAuto();let tot=0,any=false;
+ CFP.forEach(([k])=>{const ef=c.e[k],el=$("cr_"+k);if(ef===undefined||ef===""){el.textContent="–";return}const r=cfpFormula(cfpQty(c,a,k),num(ef));tot+=r;any=true;el.textContent=kg(r)});
+ const t=a.out/1000;$("ctot").textContent=any?kg(tot):"–";$("cpu").textContent=any&&t?kg(tot/t):"–";$("cout").textContent=kg(t)}
+function ask(msg,yes){const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="dlg" role="alertdialog" aria-modal="true"><p>${msg}</p><div class="bar"><button class="btn alt" data-no>ยกเลิก</button><button class="btn" id="yes" style="--c:var(--red)">ยืนยัน</button></div></div>`;document.body.appendChild(o);const close=()=>o.remove(),y=o.querySelector("#yes");o.querySelector("[data-no]").onclick=close;y.onclick=()=>{close();yes()};o.onclick=e=>{if(e.target===o)close()};addEventListener("keydown",function k(e){if(e.key=="Escape"){close();removeEventListener("keydown",k)}});y.focus()}
+const CAM='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+let tgt,_db;const PC={};
+function db(){return _db||(_db=new Promise((res,rej)=>{const r=indexedDB.open("tlh-glass-photos",1);r.onupgradeneeded=()=>r.result.createObjectStore("p");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+function idb(m,k,v){return db().then(d=>new Promise((res,rej)=>{const t=d.transaction("p",m=="get"?"readonly":"readwrite"),s=t.objectStore("p"),q=m=="get"?s.get(k):m=="put"?s.put(v,k):s.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const r=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.72))};im.onerror=()=>rej();im.src=u})}
+async function addPhotos(files,bi,si){const s=day().batches[bi].st[si];s.ph=s.ph||[];
+ for(const f of files){try{const d=await shrink(f),id="p"+Date.now()+Math.random().toString(36).slice(2,6);await idb("put",id,d);PC[id]=d;s.ph.push(id)}catch(e){const el=$("msg");if(el)el.innerHTML='<div class="msg" role="alert">บันทึกรูปไม่สำเร็จ ลองใหม่อีกครั้ง</div>'}}
+ save();renderPh(bi,si)}
+async function renderPh(bi,si){const el=$("ph"+bi+"_"+si);if(!el)return;const dd=day(),s=dd.batches[bi].st[si],L=dd.signed?"disabled":"";
+ const items=await Promise.all((s.ph||[]).map(async id=>{if(!PC[id]){try{PC[id]=await idb("get",id)}catch(e){}}return PC[id]?`<figure><img src="${PC[id]}" alt="รูปหลักฐาน" data-view="1"><button class="x" data-pd="${id}" data-b="${bi}" data-s="${si}" aria-label="ลบรูป" ${L}>×</button></figure>`:""}));
+ el.innerHTML=items.join("")}
+let lm="in";delete S.users;delete S.user;if(S.ytol==null)S.ytol=5;
+const me=()=>(S.users||{})[S.user];
+function updWho(){const a=me(),w=$("who");if(w)w.textContent=a?"👤 "+a.name:"🔐 เข้าสู่ระบบ"}
+async function hp(p,s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "x"+btoa(unescape(encodeURIComponent(s+p)))}}
+function viewLogin(){const us=Object.keys(S.users||{}),reg=lm=="reg"||!us.length;
+ const f=(l,i,t="text",x="")=>`<label>${l}<input id="${i}" type="${t}" ${x}></label>`;
+ return `<div style="max-width:520px;margin:8px auto"><h2>${reg?"สมัครบัญชีผู้ใช้":"เข้าสู่ระบบ"}</h2><p class="mute">ระบุบัญชีผู้กรอกข้อมูล ชื่อจะถูกบันทึกในรายงานอัตโนมัติ</p><div id="lmsg"></div>
+ <div class="row" style="grid-template-columns:1fr">${f("ชื่อผู้ใช้ (ภาษาอังกฤษหรือตัวเลข)","lu","text",'autocomplete="username"')}${f("รหัสผ่าน","lp","password",'autocomplete="'+(reg?"new":"current")+'-password"')}
+ ${reg?f("ยืนยันรหัสผ่าน","lp2","password")+f("ชื่อเจ้าหน้าที่","ln")+f("วัน / เดือน / ปี เกิด","ld","date")+f("สาขา","lb")+f("ฝ่าย","lf")+f("ตำแหน่ง","lg"):""}</div>
+ <div class="bar"><button class="btn" id="lgo">${reg?"สมัครและเข้าสู่ระบบ":"เข้าสู่ระบบ"}</button>${us.length?`<button class="btn alt" data-lm="${reg?"in":"reg"}" style="--c:var(--blue)">${reg?"มีบัญชีแล้ว":"สมัครบัญชีใหม่"}</button>`:""}</div></div>`}
+async function doAuth(){const g=i=>($(i)?$(i).value.trim():""),m=$("lmsg"),err=x=>{m.innerHTML='<div class="msg" role="alert">'+x+'</div>'};
+ const u=g("lu").toLowerCase(),p=$("lp").value;S.users=S.users||{};if(!u||!p)return err("กรอกชื่อผู้ใช้และรหัสผ่าน");
+ if(lm=="reg"||!Object.keys(S.users).length){
+  if(S.users[u])return err("ชื่อผู้ใช้นี้มีอยู่แล้ว");if(p.length<4)return err("รหัสผ่านอย่างน้อย 4 ตัวอักษร");
+  if(p!==$("lp2").value)return err("รหัสผ่านสองช่องไม่ตรงกัน");if(!g("ln"))return err("กรอกชื่อเจ้าหน้าที่");
+  const salt=Math.random().toString(36).slice(2);S.users[u]={salt,pw:await hp(p,salt),name:g("ln"),dob:g("ld"),branch:g("lb"),dept:g("lf"),pos:g("lg")};
+ }else{const a=S.users[u];if(!a||a.pw!==await hp(p,a.salt))return err("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง")}
+ S.user=u;tab=1;flush();render()}
+function viewAcc(){const a=me(),f=(l,k,t="text")=>`<label>${l}<input type="${t}" data-ac="${k}" value="${esc(a[k])}"></label>`;
+ return `<h2>บัญชีผู้ใช้</h2><div class="cards"><div class="cd"><span>ชื่อผู้ใช้ (บัญชี)</span><b>${esc(S.user)}</b></div></div>
+ <div class="row">${f("ชื่อเจ้าหน้าที่","name")}${f("วัน / เดือน / ปี เกิด","dob","date")}${f("สาขา","branch")}${f("ฝ่าย","dept")}${f("ตำแหน่ง","pos")}</div>
+ <p class="mute">แก้ไขแล้วบันทึกอัตโนมัติ ข้อมูลบัญชีเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น</p>
+ <div class="bar"><button class="btn" id="outb" style="--c:var(--red)">ออกจากระบบ</button></div>`}
+async function getPh(id){if(!PC[id]){try{PC[id]=await idb("get",id)}catch(e){}}return PC[id]}
+async function imgData(u){const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});return im?{a,w:im.width,h:im.height}:null}
+async function saveDoc(){
+ const m=$("msg"),err=x=>{m.innerHTML='<div class="msg" role="alert">'+x+'</div>'};
+  if(!window.docx)return err("โหลดตัวสร้างเอกสารไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่");
+ m.innerHTML="";const d=day(),{Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel,ImageRun,ShadingType,PageOrientation}=docx;
+ const P=(t,o={})=>new Paragraph({spacing:{after:80},...o,children:[new TextRun({text:String(t??""),...(o.r||{})})]});
+ const C=(t,w,h)=>new TableCell({width:{size:w,type:WidthType.PERCENTAGE},shading:h?{type:ShadingType.CLEAR,fill:"E4F4E7"}:undefined,children:[new Paragraph({children:[new TextRun({text:String(t??""),size:18,bold:!!h})]})]});
+ const T=(head,rows,ws)=>new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({tableHeader:true,children:head.map((h,i)=>C(h,ws[i],1))}),...rows.map(r=>new TableRow({children:r.map((c,i)=>C(c,ws[i]))}))]});
+ const ch=[new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun("บันทึกข้อมูลกระบวนการผลิตรายวัน โรงบดกระจก")]}),P("TLH AUTO GLASS แต้ล้งฮั้ว 95 กรุ๊ป จำกัด · ข้อมูลสำหรับคำนวณค่าคาร์บอนฟุตพริ้นท์ (CFP)",{r:{color:"555555"}}),
+  T(["วันที่","ชนิดกระจก","ผู้บันทึก","ผู้ตรวจสอบ","จำนวนล็อต","สถานะ"],[[cur,d.type,d.rec,d.rev,d.batches.length,d.signed?"ลงนามแล้ว":"ยังไม่ปิดวัน"]],[16,16,20,20,14,14])];
+ for(const [i,b] of d.batches.entries()){
+  const r=balance(b);
+  ch.push(new Paragraph({heading:HeadingLevel.HEADING_2,spacing:{before:240},children:[new TextRun("ล็อตที่ "+(i+1)+(b.code?" · "+b.code:""))]}),
+   P("น้ำหนักก่อนแช่ "+(b.pre||"-")+" kg · PVB "+(b.pvb||"-")+" kg · ขอบเซรามิก "+(b.cer||"-")+" kg"),
+   P(r?"สมดุลน้ำหนัก: ส่วนต่าง "+kg(r.diff)+" kg ("+r.pct.toFixed(1)+"%) · "+(r.bad?"ไม่ตรง"+(b.chk?" (ตรวจซ้ำ/แก้ไขแล้ว)":""):"ตรง"):"สมดุลน้ำหนัก: ข้อมูลยังไม่ครบ"),
+   T(["ขั้นตอน","เริ่ม","จบ","ใช้เวลา","เข้า (kg)","ออก (kg)","ผู้ปฏิบัติ","หมายเหตุ"],b.st.map((s,j)=>[(j+1)+". "+STEPS[j],(s.sd+" "+s.st).trim(),(s.ed+" "+s.et).trim(),fmt(dur(s)),s.wi,s.wo,s.op,s.nt]),[24,13,13,8,8,8,12,14]));
+  for(const [j,s] of b.st.entries()){const ph=s.ph||[];if(!ph.length)continue;
+   ch.push(P("รูปหลักฐาน ขั้นตอนที่ "+(j+1)+" "+STEPS[j],{r:{bold:true}}));
+   const runs=[];for(const id of ph){const u=await getPh(id),o=u&&await imgData(u);if(o){const w=240;runs.push(new ImageRun({data:o.a,type:"jpg",transformation:{width:w,height:Math.round(w*o.h/o.w)}}),new TextRun("   "))}}
+   if(runs.length)ch.push(new Paragraph({children:runs}));}
+ }
+ ch.push(new Paragraph({heading:HeadingLevel.HEADING_2,spacing:{before:240},children:[new TextRun("สรุปประจำวัน")]}),
+  T(["ขั้นตอน","จำนวนล็อตที่ทำ","เวลารวม (ชม:นาที)","เวลาเฉลี่ยต่อล็อต"],STEPS.map((n,j)=>{let c=0,tt=0;d.batches.forEach(x=>{const mm=dur(x.st[j]);if(mm!=null){c++;tt+=mm}});return[(j+1)+". "+n,c,fmt(c?tt:null),fmt(c?tt/c:null)]}),[40,20,20,20]),
+  P(""),P("ลงชื่อผู้บันทึก ........................................   ("+(d.rec||"................")+")"),P("ลงชื่อผู้ตรวจสอบ ......................................   ("+(d.rev||"................")+")"));
+ const doc=new Document({styles:{default:{document:{run:{font:"Tahoma",size:21}}}},sections:[{properties:{page:{size:{orientation:PageOrientation.LANDSCAPE}}},children:ch}]});
+ try{const blob=await Packer.toBlob(doc);await saveFile("tlh-glass-"+cur+".docx",blob)}catch(e){err("บันทึกเอกสารไม่สำเร็จ ลองใหม่อีกครั้ง")}
+}
+function chartV(items){const W=640,H=230,L=52,B=30,T=16,R=10,n=items.length,mx=Math.max(...items.map(i=>i.v),1);
+ const p=Math.pow(10,Math.floor(Math.log10(mx))),mm=mx/p,top=(mm<=1?1:mm<=2?2:mm<=5?5:10)*p,pw=(W-L-R)/n,bw=Math.min(36,pw*.7);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="กราฟน้ำหนักบรรจุถุงรายวัน" style="font:12px Sarabun,sans-serif">`;
+ for(let k=0;k<=4;k++){const y=T+(H-T-B)*(1-k/4);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" fill="var(--mute)">${kg(top*k/4)}</text>`}
+ items.forEach((it,i)=>{const h=(H-T-B)*it.v/top,x=L+pw*i+(pw-bw)/2,y=H-B-h;s+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="var(--ac)"/>`+(n<=16?`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" fill="var(--ink)">${kg(it.v)}</text>`:"")+`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle" fill="var(--mute)">${it.l}</text>`});
+ return s+"</svg>"}
+function chartH(items){const W=640,rh=30,H=items.length*rh+8,L=270,R=80,mx=Math.max(...items.map(i=>i.v),1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="กราฟเวลาเฉลี่ยต่อขั้นตอน" style="font:13px Sarabun,sans-serif">`;
+ items.forEach((it,i)=>{const y=4+i*rh,w=(W-L-R)*it.v/mx;s+=`<text x="${L-8}" y="${y+17}" text-anchor="end" fill="var(--ink)">${it.l}</text><rect x="${L}" y="${y+5}" width="${Math.max(w,it.v?2:0)}" height="16" rx="3" fill="var(--sky)"/><text x="${L+w+6}" y="${y+17}" fill="var(--mute)">${it.t}</text>`});
+ return s+"</svg>"}
+function monthCharts(days){if(!days.length)return"";let lots=0,tot=0;
+ const A=days.map(k=>{const d=S.days[k],v=d.batches.reduce((a,b)=>a+num(b.st[7].wo),0);lots+=d.batches.length;tot+=v;return{l:k.slice(8),v}});
+ const B=STEPS.map((n,j)=>{let c=0,t=0;days.forEach(k=>S.days[k].batches.forEach(b=>{const m=dur(b.st[j]);if(m!=null){c++;t+=m}}));return{l:(j+1)+". "+n,v:c?t/c:0,t:c?fmt(t/c)+" ชม.":"–"}});
+ return `<h2 style="margin-top:16px">กราฟสรุปรายเดือน</h2><div class="cards"><div class="cd"><span>จำนวนวันที่บันทึก</span><b>${days.length}</b></div><div class="cd"><span>จำนวนล็อตทั้งหมด</span><b>${lots}</b></div><div class="cd"><span>น้ำหนักบรรจุถุงรวม (kg)</span><b>${kg(tot)}</b></div><div class="cd"><span>เฉลี่ยต่อล็อต (kg)</span><b>${lots?kg(tot/lots):"–"}</b></div></div>
+ <h3 class="k" style="margin:12px 0 4px">น้ำหนักบรรจุถุงรายวัน (kg) · แกนนอนคือวันที่</h3><div class="tw">${chartV(A)}</div>
+ <h3 class="k" style="margin:12px 0 4px">เวลาเฉลี่ยต่อขั้นตอน (ชม.:นาที ต่อล็อต)</h3><div class="tw">${chartH(B)}</div>`}
+function lotInfo(b){let a=null,z=null;b.st.forEach(s=>{if(s.sd&&s.st){const t=new Date(s.sd+"T"+s.st);if(!a||t<a)a=t}if(s.ed&&s.et){const t=new Date(s.ed+"T"+s.et);if(!z||t>z)z=t}});return{a,z}}
+const fdt=t=>t?t.toLocaleString("th-TH",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"–";
+function lotCards(d){if(!d.batches.length)return '<p class="mute">ยังไม่มีล็อต กด “เปิดล็อต (Batch) ใหม่” เพื่อเริ่มบันทึก</p>';
+ return d.batches.map((b,i)=>{const {a,z}=lotInfo(b),span=a&&z&&z>=a?fmt((z-a)/6e4):"–",r=balance(b),pre=num(b.pre),film=num(b.st[2].wo),pvb=num(b.pvb),cer=num(b.cer),fin=num(b.st[7].wo),diff=pre?pre-film-pvb-cer-fin:0;
+  const seg=[["บรรจุถุง",fin,"var(--ac)"],["ฟิล์ม",film,"var(--sky)"],["PVB",pvb,"var(--violet)"],["ขอบเซรามิก",cer,"var(--amber)"]],tot=seg.reduce((s,x)=>s+x[1],0)+Math.max(diff,0)||1;
+  const leg=[["ก่อนแช่",pre,"var(--ink)"],...seg,...(pre?[["ส่วนต่าง",diff,"var(--mute)"]]:[])];
+  const ops=[...new Set(b.st.map(s=>(s.op||"").trim()).filter(Boolean))];
+  const tag=r?(r.bad?'<span class="badge" style="background:#c2410c">น้ำหนักไม่ตรง</span>':'<span class="badge s3">น้ำหนักตรง</span>'):'<span class="badge" style="background:#64748b">กรอกไม่ครบ</span>';
+  return `<article class="ls"><h3 class="k">ล็อตที่ ${i+1}${b.code?" · "+esc(b.code):""} ${tag}</h3>
+  <div class="lm"><span>ช่วงเวลาเก็บข้อมูล</span><b>เริ่ม ${fdt(a)}</b><b>สิ้นสุด ${z?fdt(z):"ยังไม่สิ้นสุด"}</b><span>รวมเวลา ${span} ชม.</span></div>
+  <div class="lm"><span>ผู้บันทึกข้อมูล</span><b>${esc(d.rec)||"–"}</b>${ops.length?`<span>ผู้ปฏิบัติ: ${ops.map(esc).join(", ")}</span>`:""}</div>
+  <div class="sb" role="img" aria-label="สัดส่วนน้ำหนัก">${[...seg,["",Math.max(diff,0),"var(--mute)"]].filter(x=>x[1]>0).map(x=>`<i style="width:${x[1]/tot*100}%;background:${x[2]}"></i>`).join("")}</div>
+  <div class="lg">${leg.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} <b>${x[1]?kg(x[1]):"–"}</b> kg</span>`).join("")}</div>${yLine(b)}</article>`}).join("")}
+async function saveFile(name,data){
+ try{if(window.claude&&claude.use){const dl=await claude.use("downloads");if(dl){await dl.save({filename:name,data});return true}}}catch(e){if(e&&e.code=="declined")return true}
+ const blob=data instanceof Blob?data:new Blob([data],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}
+function monthDays(){return Object.keys(S.days).filter(k=>k.startsWith(ym)&&S.days[k].batches.length).sort()}
+function lotYield(b){const a=num(b.pre),f=num(b.st[7].wo);return a&&f?f/a*100:null}
+function yStats(mk){const L=[];Object.keys(S.days).filter(k=>k.startsWith(mk)).sort().forEach(k=>S.days[k].batches.forEach((b,i)=>{const y=lotYield(b);if(y!=null)L.push({k,i,b,y})}));return L}
+function yFlag(L,it){if(it.y>100)return{flag:"bad"};const o=L.filter(x=>x!==it&&x.y<=100);if(o.length<2)return{flag:"na"};const sy=o.map(x=>x.y).sort((a,b)=>a-b),h=sy.length>>1,m=sy.length%2?sy[h]:(sy[h-1]+sy[h])/2,dev=it.y-m;return{flag:Math.abs(dev)>S.ytol?(dev>0?"hi":"lo"):"ok",dev,m}}
+function yInfo(b,mk){const L=yStats(mk),it=L.find(x=>x.b===b);return it?{...yFlag(L,it),y:it.y}:{flag:"none"}}
+const YT={ok:"ปกติ",hi:"สูงผิดปกติ",lo:"ต่ำผิดปกติ",bad:"เกิน 100% (ข้อมูลน่าจะผิด)",na:"เทียบไม่ได้",none:"–"};
+function yLine(b){const r=yInfo(b,cur.slice(0,7)),p=r.y!=null?r.y.toFixed(1)+"%":"–";let c="",t;
+ if(r.flag=="none")t="ผลผลิต – (กรอกน้ำหนักก่อนแช่และบรรจุถุงเพื่อคำนวณ)";
+ else if(r.flag=="na")t="ผลผลิต "+p+" · ยังเทียบไม่ได้ (ต้องมีล็อตอื่นในเดือนนี้อย่างน้อย 2 ล็อต)";
+ else if(r.flag=="bad"){c=" warn";t="ผลผลิต "+p+" · เกิน 100% ตรวจข้อมูลน้ำหนัก"}
+ else if(r.flag=="ok"){c=" ok";t="ผลผลิต "+p+" · ปกติ (ค่ากลางล็อตอื่น "+r.m.toFixed(1)+"%)"}
+ else{c=" warn";t="ผลผลิต "+p+" · "+(r.flag=="hi"?"สูง":"ต่ำ")+"กว่าค่ากลางล็อตอื่น ("+r.m.toFixed(1)+"%) "+Math.abs(r.dev).toFixed(1)+" จุด ควรตรวจสอบ"}
+ return `<div class="yl${c}">${t}</div>`}
+function monthLotsInner(days){if(!days.length)return"";const L=yStats(ym),rows=[],al=[];
+ days.forEach(k=>{const d=S.days[k];d.batches.forEach((b,i)=>{const {a,z}=lotInfo(b),r=balance(b),it=L.find(x=>x.b===b),f=it?yFlag(L,it):{flag:"none"},w=["hi","lo","bad"].includes(f.flag);
+  if(w)al.push(k.slice(8)+"/"+k.slice(5,7)+" ล็อต "+(i+1));
+  rows.push(`<tr><td>${k.slice(8)+"/"+k.slice(5,7)}</td><td>${i+1}${b.code?" · "+esc(b.code):""}</td><td>${fdt(a)}</td><td>${fdt(z)}</td><td>${esc(d.rec)||"–"}</td><td class="n">${num(b.pre)?kg(num(b.pre)):"–"}</td><td class="n">${num(b.st[7].wo)?kg(num(b.st[7].wo)):"–"}</td><td class="n"${w?' style="color:var(--warn);font-weight:600"':""}>${it?it.y.toFixed(1)+"%":"–"}</td><td>${r?(r.bad?"ไม่ตรง":"ตรง"):"ไม่ครบ"}</td><td${w?' style="color:var(--warn)"':""}>${YT[f.flag]}</td></tr>`)})});
+ const note=L.length<3?'<p class="mute">เปรียบเทียบผลผลิตได้เมื่อเดือนนั้นมีอย่างน้อย 3 ล็อตที่กรอกน้ำหนักก่อนแช่และบรรจุถุงครบ</p>':"";
+ return (al.length?`<div class="msg" role="alert">พบ ${al.length} ล็อตที่ผลผลิตผิดปกติ: ${al.join(", ")}</div>`:"")+note+`<div class="tw"><table><tr><th>วันที่</th><th>ล็อต</th><th>เริ่ม</th><th>สิ้นสุด</th><th>ผู้บันทึก</th><th class="n">ก่อนแช่ (kg)</th><th class="n">บรรจุถุง (kg)</th><th class="n">ผลผลิต</th><th>สมดุล</th><th>ตรวจผลผลิต</th></tr>${rows.join("")}</table></div>`}
+function monthLots(days){if(!days.length)return"";return `<h2 style="margin-top:16px">สรุปรายล็อตทั้งเดือน</h2><div id="mlots">${monthLotsInner(days)}</div>`}
+async function saveMonthDoc(){
+ const m=$("mmsg"),err=x=>{m.innerHTML='<div class="msg" role="alert">'+x+'</div>'};
+ if(!window.docx)return err("โหลดตัวสร้างเอกสารไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่");
+ const days=monthDays();if(!days.length)return err("เดือนนี้ยังไม่มีข้อมูล");
+ m.innerHTML='<div class="msg" style="background:var(--glass);color:var(--ink)">กำลังสร้างรายงาน…</div>';
+ const {Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,HeadingLevel,ImageRun,ShadingType,PageOrientation}=docx;
+ const P=(t,o={})=>new Paragraph({spacing:{after:80},...o,children:[new TextRun({text:String(t??""),...(o.r||{})})]});
+ const H=t=>new Paragraph({heading:HeadingLevel.HEADING_2,spacing:{before:260},children:[new TextRun(t)]});
+ const C=(t,w,h)=>new TableCell({width:{size:w,type:WidthType.PERCENTAGE},shading:h?{type:ShadingType.CLEAR,fill:"E4F4E7"}:undefined,children:[new Paragraph({children:[new TextRun({text:String(t??""),size:18,bold:!!h})]})]});
+ const T=(head,rows,ws)=>new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[new TableRow({tableHeader:true,children:head.map((h,i)=>C(h,ws[i],1))}),...rows.map(r=>new TableRow({children:r.map((c,i)=>C(c,ws[i]))}))]});
+ const mo=S.months[ym]||{},cf=(S.cfp&&S.cfp[ym])||{q:{},e:{}},au=cfpAuto(),L=yStats(ym),dm=k=>k.slice(8)+"/"+k.slice(5,7);
+ const mname=new Date(ym+"-01T00:00").toLocaleDateString("th-TH",{month:"long",year:"numeric"});
+ let lots=0,pre=0,fin=0,film=0,pvb=0,cer=0,bOk=0,bBad=0,bNa=0,sg=0;const rows=[],chk=[];
+ days.forEach(k=>{const d=S.days[k];if(d.signed)sg++;d.batches.forEach((b,i)=>{lots++;const {a:s,z}=lotInfo(b),r=balance(b),it=L.find(x=>x.b===b),f=it?yFlag(L,it):{flag:"none"},tag=dm(k)+" ล็อต "+(i+1)+(b.code?" ("+b.code+")":"");
+  pre+=num(b.pre);fin+=num(b.st[7].wo);film+=num(b.st[2].wo);pvb+=num(b.pvb);cer+=num(b.cer);if(!r)bNa++;else if(r.bad)bBad++;else bOk++;
+  if(r&&r.bad)chk.push(tag+": น้ำหนักไม่ตรง ส่วนต่าง "+kg(r.diff)+" kg ("+r.pct.toFixed(1)+"%)"+(b.chk?" · ตรวจซ้ำแล้ว":" · ยังไม่ตรวจซ้ำ"));
+  if(["hi","lo","bad"].includes(f.flag))chk.push(tag+": ผลผลิต "+it.y.toFixed(1)+"% "+YT[f.flag]+(f.m?" (ค่ากลางล็อตอื่น "+f.m.toFixed(1)+"%)":""));
+  const v=n=>num(n)?kg(num(n)):"–";
+  rows.push([dm(k),(i+1)+(b.code?" · "+b.code:""),fdt(s),fdt(z),d.rec||"–",v(b.pre),v(b.st[2].wo),v(b.pvb),v(b.cer),v(b.st[7].wo),it?it.y.toFixed(1)+"%":"–",(r?(r.bad?"ไม่ตรง":"ตรง"):"ไม่ครบ")+(f.flag=="hi"||f.flag=="lo"?" · ผลผลิตผิดปกติ":"")])})});
+ const sp=L.reduce((s,x)=>s+num(x.b.pre),0),sf=L.reduce((s,x)=>s+num(x.b.st[7].wo),0);
+ const ov=[["จำนวนวันที่บันทึก",days.length+" วัน"],["ปิดวันและลงนามแล้ว",sg+" วัน"],["จำนวนล็อต",lots],["น้ำหนักก่อนแช่รวม",kg(pre)+" kg"],["ฟิล์มที่ลอกได้",kg(film)+" kg"],["PVB",kg(pvb)+" kg"],["ขอบเซรามิก",kg(cer)+" kg"],["บรรจุถุงรวม",kg(fin)+" kg"],["ผลผลิตเฉลี่ย (บรรจุถุง ÷ ก่อนแช่)",sp?(sf/sp*100).toFixed(1)+"%":"–"],["สมดุลน้ำหนัก ตรง / ไม่ตรง / ไม่ครบ",bOk+" / "+bBad+" / "+bNa+" ล็อต"]];
+ const sr=STEPS.map((n,j)=>{let c=0,tt=0;days.forEach(k=>S.days[k].batches.forEach(b=>{const x=dur(b.st[j]);if(x!=null){c++;tt+=x}}));return[(j+1)+". "+n,c,fmt(c?tt:null),fmt(c?tt/c:null)]});
+ const en=[["หน่วยไฟรวม",mo.kwh?mo.kwh+" kWh":"–"],["หน่วยน้ำรวม",mo.wat?mo.wat+" ลบ.ม.":"–"],["ระยะทางรถขนส่ง",mo.km?mo.km+" กม.":"–"],["บิลน้ำ",mo.bw?"ครบแล้ว":"ยังไม่ครบ"],["บิลไฟ",mo.be?"ครบแล้ว":"ยังไม่ครบ"],["ใบซื้อขาย",mo.inv?"ครบแล้ว":"ยังไม่ครบ"],["ไมล์รถ",mo.mi?"ครบแล้ว":"ยังไม่ครบ"]];
+ let ct=0,anyE=false;const cr=CFP.map(([k,n,u,sc])=>{const q=cfpQty(cf,au,k),ef=cf.e[k],has=ef!==undefined&&ef!=="",r=has?cfpFormula(q,num(ef)):null;if(has){ct+=r;anyE=true}return[n,"Scope "+sc,kg(q)+" "+u,has?ef:"–",has?kg(r):"–"]});
+ const ph=[];
+ if($("mph")&&$("mph").checked){for(const k of days){const d=S.days[k];for(const [i,b] of d.batches.entries()){for(const [j,s] of b.st.entries()){const ids=s.ph||[];if(!ids.length)continue;
+  ph.push(P(dm(k)+" ล็อต "+(i+1)+" ขั้นตอนที่ "+(j+1)+" "+STEPS[j],{r:{bold:true}}));const runs=[];
+  for(const id of ids){const u=await getPh(id),o=u&&await imgData(u);if(o)runs.push(new ImageRun({data:o.a,type:"jpg",transformation:{width:220,height:Math.round(220*o.h/o.w)}}),new TextRun("   "))}
+  if(runs.length)ph.push(new Paragraph({children:runs}))}}}}
+ const ch=[new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun("รายงานสรุปข้อมูลประจำเดือน โรงบดกระจก")]}),P("TLH AUTO GLASS แต้ล้งฮั้ว 95 กรุ๊ป จำกัด"),P("ประจำเดือน "+mname+" · จัดทำเมื่อ "+new Date().toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"}),{r:{color:"555555"}}),
+  H("1. ภาพรวมประจำเดือน"),T(["รายการ","ค่า"],ov,[50,50]),
+  H("2. สรุปรายล็อต"),T(["วันที่","ล็อต","เริ่ม","สิ้นสุด","ผู้บันทึก","ก่อนแช่ (kg)","ฟิล์ม (kg)","PVB (kg)","เซรามิก (kg)","บรรจุถุง (kg)","ผลผลิต","สถานะ"],rows,[6,8,12,12,9,8,6,6,7,8,7,11]),
+  H("3. เวลาเฉลี่ยต่อขั้นตอน"),T(["ขั้นตอน","จำนวนล็อตที่ทำ","เวลารวม (ชม:นาที)","เฉลี่ยต่อล็อต"],sr,[46,18,18,18]),
+  H("4. ล็อตที่ควรตรวจสอบ"),...(chk.length?chk.map(x=>P("• "+x)):[P("ไม่พบล็อตที่น้ำหนักไม่ตรงหรือผลผลิตผิดปกติ (เกณฑ์ผลผลิต ± "+S.ytol+" จุด %, เกณฑ์สมดุลน้ำหนัก ± "+S.tol+"%)")]),
+  H("5. พลังงาน น้ำ การขนส่ง และหลักฐานสิ้นเดือน"),T(["รายการ","ค่า / สถานะ"],en,[50,50]),
+  H("6. ผลคำนวณค่า CFP (ร่าง)"),P("หมายเหตุ: สูตรในเว็บยังเป็นสูตรชั่วคราว (ปริมาณ × ค่า EF) รอสูตรจริง จึงยังไม่ควรใช้อ้างอิงเป็นผลสุดท้าย",{r:{color:"B4531A"}}),
+  T(["กิจกรรม","ขอบเขต","ปริมาณ","ค่า EF","kgCO₂e"],cr,[34,12,22,16,16]),P("รวม: "+(anyE?kg(ct)+" kgCO₂e"+(fin?" · "+kg(ct/(fin/1000))+" kgCO₂e ต่อตัน":""):"ยังไม่ได้ใส่ค่า EF"),{r:{bold:true}}),
+  ...(ph.length?[H("7. รูปถ่ายหลักฐาน"),...ph]:[]),
+  P(""),P("ลงชื่อผู้จัดทำ ........................................   วันที่ ....../....../......"),P("ลงชื่อผู้ตรวจสอบ ......................................   วันที่ ....../....../......"),P("ลงชื่อผู้อนุมัติ ........................................   วันที่ ....../....../......")];
+ const doc=new Document({styles:{default:{document:{run:{font:"Tahoma",size:21}}}},sections:[{properties:{page:{size:{orientation:PageOrientation.LANDSCAPE}}},children:ch}]});
+ try{await saveFile("tlh-glass-report-"+ym+".docx",await Packer.toBlob(doc));m.innerHTML=""}catch(e){err("สร้างรายงานไม่สำเร็จ ลองใหม่อีกครั้ง")}}
+function exportCsv(){
+ const out=[["วันที่","ชนิดกระจก","ล็อต","รหัส/พาเลท","น้ำหนักก่อนแช่","น้ำหนัก PVB","น้ำหนักขอบเซรามิก","ขั้นตอน","วันที่เริ่ม","เวลาเริ่ม","วันที่จบ","เวลาจบ","นาที","น้ำหนักเข้า","น้ำหนักออก","ผู้ปฏิบัติ","หมายเหตุ"]];
+ Object.keys(S.days).filter(k=>k.startsWith(ym)).sort().forEach(k=>{const d=S.days[k];d.batches.forEach((b,i)=>b.st.forEach((s,j)=>out.push([k,d.type,i+1,b.code,b.pre,b.pvb,b.cer,STEPS[j],s.sd,s.st,s.ed,s.et,dur(s)??"",s.wi,s.wo,s.op,s.nt])))});
+ const t="\ufeff"+out.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ saveFile("tlh-glass-"+ym+".csv",t);
+}
+const $=id=>document.getElementById(id),$app=$("app"),$t1=$("t1"),$t2=$("t2"),$t3=$("t3");
+$t1.onclick=()=>{tab=1;render()};$t2.onclick=()=>{tab=2;render()};$t3.onclick=()=>{tab=3;render()};
+const onPick=e=>{const f=[...e.target.files];e.target.value="";if(f.length&&tgt)addPhotos(f,tgt[0],tgt[1])};
+$("camIn").onchange=onPick;$("fileIn").onchange=onPick;
+$app.addEventListener("click",e=>{const im=e.target.closest("img[data-view]");if(!im)return;const o=document.createElement("div");o.className="ov";o.innerHTML=`<img src="${im.src}" alt="รูปหลักฐาน" style="max-width:100%;max-height:90vh;border-radius:10px">`;o.onclick=()=>o.remove();document.body.appendChild(o)});
+$app.addEventListener("input",e=>{
+ const t=e.target,D=t.dataset;
+ if(t.id=="date"){if(t.value){cur=t.value;render()}return}
+ if(t.id=="ym"){if(t.value){ym=t.value;render()}return}
+ if(t.id=="tol"){S.tol=num(t.value);save();return}
+ if(t.id=="ytol"){S.ytol=num(t.value);save();const el=$("mlots");if(el)el.innerHTML=monthLotsInner(monthDays());return}
+ if(D.d){day()[D.d]=t.value;document.querySelectorAll(`[data-d="${D.d}"]`).forEach(x=>{if(x!==t)x.value=t.value})}
+ else if(D.m)S.months[ym][D.m]=t.checked;
+ else if(D.mv)S.months[ym][D.mv]=t.value;
+ else if(D.b!==undefined){const b=day().batches[D.b],v=t.type=="checkbox"?t.checked:t.value;if(D.s!==undefined)b.st[D.s][D.k]=v;else b[D.k]=v}
+ else if(D.cq!==undefined){S.cfp[ym].q[D.cq]=t.value}else if(D.ce!==undefined){S.cfp[ym].e[D.ce]=t.value}else if(D.cn!==undefined){S.cfp[ym].note=t.value}else return;
+ save();if(tab==1)calc();if(tab==3)cfpCalc();
+});
+$app.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;const mo=t.closest("details.more");if(mo)mo.open=false;const D=t.dataset,d=day();
+ if(t.id=="addB"||D.add!==undefined){d.batches.forEach(x=>x.col=true);d.batches.push({code:"",pre:"",pvb:"",cer:"",chk:false,col:false,st:STEPS.map(newStep)});save();render();const el=document.querySelectorAll(".batch"),nb=el[el.length-1];nb.classList.add("new");nb.scrollIntoView({behavior:"smooth",block:"start"});nb.querySelector("input").focus({preventScroll:true})}
+ else if(D.rst!==undefined){const s=d.batches[D.b].st[D.s];["sd","st","ed","et"].forEach(k=>{s[k]="";const el=document.querySelector(`[data-b="${D.b}"][data-s="${D.s}"][data-k="${k}"]`);if(el)el.value=""});save();calc()}
+ else if(D.rstb!==undefined){const i=+D.rstb;ask("รีเซ็ทเวลาทุกขั้นตอนของล็อตที่ "+(i+1)+" ใช่หรือไม่? (น้ำหนักจะไม่ถูกลบ)",()=>{d.batches[i].st.forEach(s=>{s.sd=s.st=s.ed=s.et=""});save();render()})}
+ else if(t.id=="savedoc"){saveDoc()}
+ else if(t.id=="mdoc"){saveMonthDoc()}
+ else if(D.goto!==undefined){const el=$(D.goto);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+ else if(D.tab!==undefined){tab=+D.tab;render();scrollTo(0,0)}
+ else if(D.cam!==undefined){tgt=[+D.b,+D.s];$("camIn").click()}
+ else if(D.att!==undefined){tgt=[+D.b,+D.s];$("fileIn").click()}
+ else if(D.pd!==undefined){const bi=+D.b,si=+D.s,id=D.pd;ask("ลบรูปนี้ใช่หรือไม่?",()=>{const s=d.batches[bi].st[si];s.ph=s.ph.filter(x=>x!==id);idb("del",id).catch(()=>{});delete PC[id];save();renderPh(bi,si)})}
+ else if(D.rsta!==undefined){const i=+D.rsta;ask("ท่านแน่ใจจะจบรายการนี้ใช่ไหม? ข้อมูลที่กรอกในล็อตที่ "+(i+1)+" จะถูกล้างทั้งหมด",()=>{d.batches[i]={code:"",pre:"",pvb:"",cer:"",chk:false,col:false,st:STEPS.map(newStep)};save();render()})}
+ else if(D.tog!==undefined){const x=d.batches[D.tog],sec=t.closest(".batch");x.col=!x.col;sec.classList.toggle("col",x.col);sec.querySelectorAll("[data-tog]").forEach(b=>b.textContent=x.col?"ขยายล็อตนี้":"ย่อล็อตนี้");if(x.col)sec.scrollIntoView({behavior:"smooth",block:"nearest"});save()}
+ else if(D.del!==undefined){const i=+D.del;ask("ลบล็อตที่ "+(i+1)+" ใช่หรือไม่? ข้อมูลในล็อตนี้จะหายทั้งหมด",()=>{d.batches.splice(i,1);save();render()})}
+ else if(D.now){const B=d.batches[D.b],j=+D.s,[a,b]=nowParts();const put=(jj,k,v)=>{B.st[jj][k]=v;const el=document.querySelector(`[data-b="${D.b}"][data-s="${jj}"][data-k="${k}"]`);if(el)el.value=v};if(D.now=="s"){put(j,"sd",a);put(j,"st",b)}else{put(j,"ed",a);put(j,"et",b);if(j<7&&!B.st[j+1].sd){put(j+1,"sd",a);put(j+1,"st",b)}}save();calc()}
+ else if(D.go){cur=D.go;tab=1;render();scrollTo(0,0)}
+ else if(t.id=="csv")exportCsv();
+ else if(t.id=="sign"){
+  if(d.signed){d.signed=false;save();render();return}
+  const m=[];
+  if(!d.batches.length)m.push("ยังไม่มีล็อตที่บันทึก");
+  if(!d.rec.trim()||!d.rev.trim())m.push("ต้องกรอกชื่อผู้บันทึกและผู้ตรวจสอบ");
+  if(!d.type)m.push("ยังไม่ได้เลือกชนิดกระจก");
+  const un=d.batches.filter(x=>!balance(x)).length;if(un)m.push("มี "+un+" ล็อตที่ยังกรอกน้ำหนักไม่ครบสำหรับตรวจสมดุล");
+  const fl=d.batches.filter(x=>balance(x)?.bad&&!x.chk).length;if(fl)m.push("มี "+fl+" ล็อตที่น้ำหนักไม่ตรง ให้ตรวจซ้ำและติ๊ก “ตรวจซ้ำ / แก้ไขแล้ว”");
+  if(m.length){$("msg").innerHTML='<div class="msg" role="alert">'+m.join("<br>")+"</div>";return}
+  d.signed=true;save();render();
+ }
+});
+render();
+</script>
+</body>
+</html>
